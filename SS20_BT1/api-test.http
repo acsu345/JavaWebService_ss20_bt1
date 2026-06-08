@@ -1,0 +1,58 @@
+### Employee Management System - API Testing Scenario
+
+# 1. Login as Admin
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+### 
+
+# 2. Login as User
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "user",
+  "password": "user123"
+}
+
+###
+
+# 3. Call Protected API (Get Me)
+# Replace {{access_token}} with the token from Step 1 or 2
+GET http://localhost:8080/api/v1/employees/me
+Authorization: Bearer {{access_token}}
+
+###
+
+# 4. Call Admin Only API (Should fail if using user token)
+GET http://localhost:8080/api/v1/employees/admin-only
+Authorization: Bearer {{admin_access_token}}
+
+###
+
+# 5. Refresh Token
+# Replace {{refresh_token}} with the refresh_token from login response
+POST http://localhost:8080/api/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refresh_token}}"
+}
+
+###
+
+# 6. Logout
+# Replace {{access_token}} with a valid token
+POST http://localhost:8080/api/auth/logout
+Authorization: Bearer {{access_token}}
+
+###
+
+# 7. Try to call API with old token after logout (Should return 401/403)
+GET http://localhost:8080/api/v1/employees/me
+Authorization: Bearer {{access_token}}
